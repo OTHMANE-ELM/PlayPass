@@ -1,0 +1,407 @@
+.orange {
+  --accent: #ffb94e;
+}
+.badge.orange {
+  color: var(--accent);
+  background: #473322;
+}
+.badge.past {
+  color: #becadd;
+  background: #303c52;
+}
+.quatre {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+.quatre .metric {
+  padding: 20px 16px;
+  gap: 12px;
+}
+.quatre .metric .icon {
+  width: 44px;
+  height: 44px;
+}
+.quatre .metric p {
+  font-size: 13px;
+}
+.upcoming a {
+  justify-content: flex-start;
+  padding: 14px 20px;
+  gap: 14px;
+}
+.upcoming a + a {
+  border-top: 1px solid var(--line);
+}
+.upcoming .icon {
+  height: 40px;
+  width: 40px;
+}
+.upcoming p,
+.resa-list p {
+  font-size: 12px;
+}
+.upcoming div,
+.choices button,
+td,
+dd,
+.date-nav,
+.resa-form {
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.upcoming a:hover,
+.resa-list tbody tr:hover {
+  background: #ffffff05;
+}
+.date-nav,
+.resa-filters,
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.date-nav button,
+.resa-filters button,
+.actions button {
+  background: #151f33;
+  border: 1px solid var(--line);
+  padding: 11px;
+  color: #c6d1e6;
+  border-radius: 10px;
+}
+.date-nav button:hover,
+.resa-filters button:hover,
+.actions button:hover {
+  background: #372964;
+}
+.date-nav input {
+  height: 43px;
+}
+.resa-filters {
+  margin: 24px 0 16px;
+  gap: 12px;
+}
+.resa-filters .search {
+  flex: 2 1 200px;
+}
+.resa-filters select {
+  flex: 1 1 140px;
+  max-width: 100%;
+  height: 45px;
+}
+.resa-list {
+  overflow: hidden;
+}
+.resa-list table {
+  width: 100%;
+  text-align: left;
+  font-size: 13px;
+}
+.resa-list th {
+  font-size: 12px;
+  font-weight: 550;
+  color: #bac7df;
+  background: #19253c;
+}
+.resa-list td,
+.resa-list th {
+  padding: 16px 10px;
+}
+.resa-list tr {
+  border-top: 1px solid var(--line);
+}
+.resa-list td:first-child,
+.resa-list th:first-child {
+  padding-left: 19px;
+}
+.resa-list td:nth-child(-n + 2) {
+  max-width: 170px;
+}
+.resa-list img {
+  width: 42px;
+  flex: none;
+}
+.actions {
+  gap: 2px;
+  flex-wrap: nowrap;
+}
+.actions button {
+  padding: 6px;
+  border: none;
+  background: transparent;
+}
+.actions svg {
+  width: 16px;
+}
+.actions button[title='Confirmer'] {
+  color: #49da99;
+}
+.actions button[title='Annuler'] {
+  color: #ff818b;
+}
+.details > div {
+  display: grid;
+  grid-template-columns: 32% 1fr;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+}
+.details dt {
+  color: var(--muted);
+}
+.details dd {
+  white-space: pre-wrap;
+}
+dialog:has(.resa-form) {
+  width: min(740px, 96%);
+  max-height: 94dvh;
+}
+.resa-form {
+  font-size: 13px;
+}
+.resa-form fieldset {
+  min-width: 0;
+}
+.resa-form h4 {
+  margin: 18px 0 9px;
+}
+.resa-form h4:first-child {
+  margin-top: 0;
+}
+.resa-form label {
+  color: #c2d0e6;
+  min-width: 0;
+}
+.resa-form input,
+.resa-form select {
+  height: 42px;
+  padding: 8px 10px;
+}
+.client-fields,
+.choices,
+.time-fields {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: 2fr 1.7fr 1fr;
+}
+.time-fields {
+  grid-template-columns: repeat(auto-fit, minmax(138px, 1fr));
+}
+.choices {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.choices button,
+.recap {
+  border: 1px solid #344361;
+  border-radius: 11px;
+  padding: 10px;
+  background: #10192c;
+}
+.choices button[aria-pressed='true'] {
+  border-color: #ae87ff;
+  background: #312452;
+  box-shadow: 0 0 0 1px #8854ec;
+}
+.choices img {
+  width: 50px;
+}
+.postes-choix {
+  grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+}
+.postes-choix button {
+  flex-direction: column;
+  gap: 3px;
+}
+.postes-choix button:disabled {
+  opacity: 0.85;
+  color: #b2bdce;
+}
+.postes-choix span {
+  font-size: 12px;
+  color: #4bdd99;
+}
+.postes-choix button:disabled span {
+  color: #ff979d;
+}
+.recap {
+  margin: 12px 0;
+  color: #cdbbff;
+}
+dialog footer {
+  flex-wrap: wrap;
+}
+.resa-form footer {
+  position: sticky;
+  bottom: -24px;
+  margin-top: 10px;
+  padding: 14px 0;
+  background: #151f33;
+}
+.resa-form footer button:not(.primary) {
+  background: #26334a;
+}
+@media (max-width: 1220px) {
+  .quatre .metric {
+    padding: 15px 12px;
+    gap: 8px;
+  }
+  .quatre .metric .icon {
+    width: 34px;
+    height: 34px;
+  }
+  .quatre .metric svg {
+    width: 20px;
+    height: 20px;
+  }
+  .resa-list td,
+  .resa-list th {
+    padding: 13px 6px;
+  }
+  .resa-list img {
+    display: none;
+  }
+}
+@media (max-width: 1150px) {
+  .resa-list,
+  .resa-list table,
+  .resa-list tbody,
+  .resa-list td {
+    display: block;
+  }
+  .resa-list.panel {
+    background: none;
+    border: none;
+  }
+  .resa-list tbody {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+    gap: 14px;
+  }
+  .resa-list thead {
+    display: none;
+  }
+  .resa-list tr,
+  .resa-list tbody tr:hover {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 12px;
+    background: #151f33;
+    align-items: center;
+  }
+  .resa-list td,
+  .resa-list td:first-child {
+    padding: 7px;
+  }
+  .resa-list td:nth-child(-n + 2) {
+    max-width: none;
+  }
+  .resa-list td[data-label]:before {
+    content: attr(data-label);
+    display: block;
+    color: var(--muted);
+    font-size: 11px;
+  }
+  .actions {
+    justify-content: end;
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 900px) {
+  .quatre {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .quatre .metric {
+    flex-direction: row;
+    align-items: center;
+  }
+  .quatre .metric p {
+    min-height: 0;
+    font-size: 12px;
+  }
+}
+@media (max-width: 620px) {
+  .date-nav {
+    gap: 4px;
+    width: 100%;
+  }
+  .date-nav button,
+  .date-nav input {
+    font-size: 12px;
+    padding: 7px;
+    height: 38px;
+  }
+  .date-nav input {
+    flex: 1;
+  }
+  .resa-filters {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .resa-filters .search {
+    grid-column: 1/-1;
+  }
+  .resa-filters select {
+    font-size: 12px;
+    padding: 6px;
+    width: 100%;
+  }
+  .client-fields {
+    grid-template-columns: 2fr 1fr;
+  }
+  .client-fields label:first-child {
+    grid-column: 1/-1;
+  }
+  .time-fields {
+    grid-template-columns: 1fr 1fr;
+  }
+  .choices button {
+    flex-direction: column;
+    font-size: 12px;
+    padding: 7px;
+  }
+  .choices {
+    gap: 6px;
+  }
+  .postes-choix {
+    grid-template-columns: 1fr 1fr;
+  }
+  dialog:has(.resa-form) {
+    padding: 15px;
+  }
+  .resa-form footer {
+    bottom: -15px;
+    gap: 6px;
+  }
+  .resa-form footer button {
+    padding: 10px 8px;
+    flex: auto;
+    font-size: 12px;
+  }
+  .quatre .metric {
+    padding: 10px;
+  }
+  .upcoming a {
+    padding: 12px;
+    gap: 8px;
+    font-size: 12px;
+  }
+}
+@media (max-width: 380px) {
+  .quatre .metric .icon {
+    display: none;
+  }
+  .date-nav {
+    flex-wrap: wrap;
+  }
+  .date-nav input {
+    max-width: 128px;
+  }
+}
+
+.resa-form footer em:empty {
+  display: none;
+}

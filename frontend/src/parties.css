@@ -1,0 +1,282 @@
+.blue {
+  --accent: #79b6ff;
+}
+.badge.blue {
+  color: #88c2ff;
+  background: #17365a;
+}
+.mini .badge.blue {
+  background: none;
+}
+.cinq {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+.cinq .metric {
+  gap: 10px;
+  padding: 19px 12px;
+}
+.cinq .metric p {
+  font-size: 12px;
+}
+.cinq .metric .icon {
+  width: 36px;
+  height: 36px;
+}
+.cinq .metric svg {
+  width: 20px;
+  height: 20px;
+}
+.actions button[title='Démarrer la partie'] {
+  background: #6432c4;
+  color: white;
+}
+.actions button[title='Démarrer la partie']:hover {
+  background: #8143fa;
+}
+.game {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 20px;
+}
+.game img {
+  width: 70px;
+  height: 56px;
+  object-fit: contain;
+  background: #232d47;
+  border-radius: 12px;
+}
+.game p {
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.game > div:nth-child(2) {
+  font-size: 13px;
+  color: #bfcae0;
+}
+.game-clock {
+  padding: 17px 10px;
+  text-align: center;
+  background: #0e172b;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  color: #c5b4ff;
+}
+.game-clock strong {
+  font-size: 30px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.015em;
+}
+.game-clock.soon {
+  color: #ffc262;
+  background: #302822;
+  border-color: #654729;
+}
+.game-clock.late {
+  color: #ff939a;
+  background: #332131;
+  border-color: #673045;
+}
+.game dl {
+  display: grid;
+  gap: 8px;
+  font-size: 13px;
+}
+.game dl > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.game dt {
+  color: var(--muted);
+}
+.game-conflict {
+  color: #ffb0b6;
+  font-size: 13px;
+  justify-content: flex-start;
+}
+.stop-game {
+  border: 1px solid #473c73;
+  border-radius: 10px;
+  padding: 11px;
+  color: #d5c4ff;
+  background: #2c254e;
+  margin-top: auto;
+}
+.stop-game:hover {
+  background: #493284;
+}
+.game-empty h3 {
+  color: white;
+}
+.game-empty a {
+  color: #c5b4ff;
+}
+.choices .game-choice {
+  flex-direction: column;
+  font-size: 12px;
+}
+.game-times button {
+  padding-inline: 0;
+  flex: 1;
+}
+@media (max-width: 1420px) {
+  .cinq .metric {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 7px;
+  }
+}
+@media (max-width: 1000px) {
+  .cinq {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .cinq .metric {
+    flex-direction: row;
+    align-items: center;
+  }
+}
+@media (max-width: 690px) {
+  .cinq {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .cinq .metric:first-child {
+    grid-column: 1/-1;
+  }
+  .cinq .metric {
+    padding: 11px;
+  }
+  .game {
+    padding: 15px;
+  }
+}
+@media (max-width: 420px) {
+  .cinq .metric .icon {
+    display: none;
+  }
+  .game-tabs button {
+    font-size: 12px;
+  }
+}
+
+.game-actions,
+.transfer-plan,
+.decision,
+.decision-options,
+.decision-list {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.game-actions {
+  margin-top: auto;
+}
+.game-buttons,
+.end-actions,
+.decision form {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.game-buttons button {
+  flex: auto;
+  margin: 0;
+  font-size: 13px;
+  padding: 10px;
+}
+.end-actions button,
+.journal-link,
+.transfer-plan button:not(.primary) {
+  font-size: 12px;
+  color: #c6b7ff;
+  padding: 7px 0;
+}
+.end-actions button {
+  border-radius: 8px;
+  background: #242c45;
+  flex: 1 1 112px;
+  padding: 8px;
+}
+.transfer-plan,
+.decision-list article {
+  padding: 14px;
+  border-radius: 12px;
+  border: 1px solid #464369;
+  background: #101a30;
+}
+.transfer-plan strong,
+.decision-options button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.transfer-plan strong {
+  color: #c9b9ff;
+}
+.decision form {
+  align-items: end;
+}
+.decision label {
+  flex: 1;
+  min-width: 145px;
+}
+.decision form button {
+  min-height: 45px;
+}
+.decision p {
+  font-size: 13px;
+}
+.decision-options button {
+  padding: 13px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  text-align: left;
+  background: #10192c;
+  font-size: 13px;
+  justify-content: flex-start;
+}
+.decision-options button > strong {
+  white-space: nowrap;
+  color: #bfaaff;
+  margin-left: auto;
+}
+.decision-options button > div {
+  min-width: 0;
+}
+.decision-options button[aria-pressed='true'] {
+  border-color: #ac89ff;
+  background: #362657;
+}
+.decision-options button:hover {
+  border-color: #886aca;
+}
+.decision .recap {
+  margin: 0;
+}
+.decision .recap p,
+.decision-list p,
+.decision-options p {
+  margin-top: 5px;
+}
+.decision-list {
+  max-height: 55vh;
+  overflow-y: auto;
+}
+.game-actions .stop-game:only-child {
+  width: 100%;
+}
+@media (max-width: 430px) {
+  .decision-options button {
+    padding: 10px;
+    gap: 6px;
+  }
+  .decision-options button svg {
+    display: none;
+  }
+  .decision form button {
+    flex: auto;
+  }
+}

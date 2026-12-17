@@ -1,0 +1,26 @@
+-- Sélectionner la base PlayPass dans phpMyAdmin avant l'import.
+CREATE TABLE IF NOT EXISTS reservations (
+  id BIGINT AUTO_INCREMENT PRIMARY KEY,
+  version BIGINT NOT NULL DEFAULT 0,
+  nom_client VARCHAR(120) NOT NULL,
+  telephone_client VARCHAR(24),
+  poste_id BIGINT NOT NULL,
+  date_heure_debut DATETIME(6) NOT NULL,
+  date_heure_fin DATETIME(6) NOT NULL,
+  nombre_joueurs INT NOT NULL,
+  statut VARCHAR(16) NOT NULL,
+  commentaire VARCHAR(1000),
+  date_creation DATETIME(6) NOT NULL,
+  date_modification DATETIME(6) NOT NULL,
+  date_annulation DATETIME(6),
+  CONSTRAINT fk_reservation_poste FOREIGN KEY (poste_id) REFERENCES postes(id) ON DELETE RESTRICT,
+  CHECK (CHAR_LENGTH(TRIM(nom_client)) > 0),
+  CHECK (date_heure_fin > date_heure_debut),
+  CHECK (nombre_joueurs > 0),
+  CHECK (BINARY statut IN ('EN_ATTENTE','CONFIRMEE','ANNULEE')),
+  CHECK ((statut = 'ANNULEE') = (date_annulation IS NOT NULL)),
+  INDEX ix_poste_creneau (poste_id, statut, date_heure_fin, date_heure_debut),
+  INDEX ix_statut_debut (statut, date_heure_debut),
+  INDEX ix_debut (date_heure_debut),
+  INDEX ix_fin (date_heure_fin)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

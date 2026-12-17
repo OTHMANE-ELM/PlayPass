@@ -1,0 +1,50 @@
+-- Fragment réservé à Soutenance.java. La garde bloque les insertions dans toute autre base.
+START TRANSACTION;
+SET @demo = DATABASE() REGEXP '^playpass_demo_[0-9]{14}_[0-9a-f]{6}$' AND @t IS NOT NULL;
+INSERT INTO postes(nom,type,tarif_horaire) SELECT 'Billard 05','BILLARD',50 WHERE @demo;
+INSERT INTO reservations (nom_client,poste_id,date_heure_debut,date_heure_fin,nombre_joueurs,statut,date_creation,date_modification)
+SELECT nom,poste,@t + INTERVAL delta MINUTE,@t + INTERVAL (delta+duree) MINUTE,2,etat,@t-INTERVAL 1 DAY,@t-INTERVAL 1 DAY
+FROM (
+  SELECT 'Imane' nom,1 poste,35 delta,90 duree,'CONFIRMEE' etat
+  UNION ALL SELECT 'Mehdi',2,45,60,'CONFIRMEE'
+  UNION ALL SELECT 'Rania',3,-2,45,'CONFIRMEE'
+  UNION ALL SELECT 'Amine',5,20,50,'CONFIRMEE'
+  UNION ALL SELECT 'Yasmine',6,15,60,'CONFIRMEE'
+  UNION ALL SELECT 'Nora',7,80,60,'EN_ATTENTE'
+  UNION ALL SELECT 'Adam',7,10,55,'CONFIRMEE'
+  UNION ALL SELECT 'Omar',8,-30,34,'CONFIRMEE'
+  UNION ALL SELECT 'Lina',9,95,60,'CONFIRMEE'
+  UNION ALL SELECT 'Yaniss',7,180,90,'CONFIRMEE'
+  UNION ALL SELECT 'Aya',5,1440,60,'CONFIRMEE'
+  UNION ALL SELECT 'Sara',1,-180,60,'CONFIRMEE'
+) r WHERE @demo;
+
+INSERT INTO parties(poste_id,activite,debut_reel,fin_prevue,fin_reelle,nombre_joueurs,tarif_horaire,statut,montant,reservation_id)
+SELECT p.id,p.type,@t+INTERVAL j.debut MINUTE,@t+INTERVAL j.fin MINUTE,
+  IF(j.sortie IS NULL,NULL,@t+INTERVAL j.sortie MINUTE),2,p.tarif_horaire,
+  IF(j.sortie IS NULL,'EN_COURS','TERMINEE'),ROUND((j.sortie-j.debut)*p.tarif_horaire/60,2),r.id
+FROM (
+  SELECT 1 poste,-45 debut,15 fin,NULL sortie,NULL client
+  UNION ALL SELECT 2,-30,30,NULL,NULL
+  UNION ALL SELECT 11,-30,30,NULL,NULL
+  UNION ALL SELECT 3,-64,-4,NULL,NULL
+  UNION ALL SELECT 6,-26,4,NULL,NULL
+  UNION ALL SELECT 8,-30,4,NULL,'Omar'
+  UNION ALL SELECT 1,-180,-120,-135,'Sara'
+  UNION ALL SELECT 5,-100,-70,-70,NULL
+  UNION ALL SELECT 9,-140,-80,-80,NULL
+  UNION ALL SELECT 3,-1520,-1460,-1460,NULL
+  UNION ALL SELECT 6,-2980,-2950,-2950,NULL
+  UNION ALL SELECT 8,-4380,-4320,-4320,NULL
+  UNION ALL SELECT 2,-5900,-5810,-5810,NULL
+  UNION ALL SELECT 7,-8740,-8680,-8680,NULL
+) j JOIN postes p ON p.id=j.poste LEFT JOIN reservations r ON r.nom_client=j.client WHERE @demo;
+
+INSERT INTO decisions_partie(partie_id,source_id,destination_id,type,decide_le,fin_initiale,minutes_demandees,debut,fin)
+SELECT id,8,9,'TRANSFERT_PREVU',@t,fin_prevue,30,fin_prevue,fin_prevue+INTERVAL 30 MINUTE
+FROM parties WHERE @demo AND poste_id=8 AND statut='EN_COURS';
+
+INSERT INTO reglements(partie_id,montant,mode_paiement,date_paiement,reference)
+SELECT id,montant,IF(activite='PS5','CARTE_BANCAIRE','ESPECES'),fin_reelle,CONCAT('PP-DEMO-',id)
+FROM parties WHERE @demo AND statut='TERMINEE' AND poste_id<>5;
+COMMIT;
